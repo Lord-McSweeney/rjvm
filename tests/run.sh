@@ -1,7 +1,7 @@
 #!/bin/bash
 
 function run_test () {
-    javac Test.java
+    javac --release 8 -Xlint:-options Test.java
 
     printf "[runner] Running test ${test_name}..."
 

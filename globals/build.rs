@@ -16,6 +16,8 @@ fn compile_module(module: &str) {
     fs::create_dir(&out_dir).unwrap();
 
     let mut compile_command = Command::new("javac");
+    compile_command.args(["--release", "8"]);
+
     compile_command.args(["-d", &out_dir.to_string_lossy()]);
 
     // Prevent javac from generating redundant class files
