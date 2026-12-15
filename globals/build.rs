@@ -4,7 +4,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::Command;
 
-const MODULES: &'static [&'static str] = &["base", "desktop"];
+const MODULES: &'static [&'static str] = &["base", "compiler", "desktop"];
 
 fn compile_module(module: &str) {
     let mut out_dir: PathBuf = env::var("OUT_DIR").unwrap().into();

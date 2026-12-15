@@ -81,6 +81,11 @@ pub(crate) fn run_file(class_name: &str, class_data: &[u8], args: Vec<String>) {
         let globals_base_jar = Jar::from_bytes(context.gc_ctx(), GLOBALS_BASE_JAR.to_vec())
             .expect("Builtin globals should be valid");
         context.add_bootstrap_jar(globals_base_jar);
+
+        let globals_compiler_jar = Jar::from_bytes(context.gc_ctx(), GLOBALS_COMPILER_JAR.to_vec())
+            .expect("Builtin globals should be valid");
+        context.add_bootstrap_jar(globals_compiler_jar);
+
         let globals_desktop_jar = Jar::from_bytes(context.gc_ctx(), GLOBALS_DESKTOP_JAR.to_vec())
             .expect("Builtin globals should be valid");
         context.add_bootstrap_jar(globals_desktop_jar);

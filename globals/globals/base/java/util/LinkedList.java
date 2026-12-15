@@ -163,6 +163,10 @@ public class LinkedList<E> extends AbstractSequentialList<E> implements Cloneabl
     }
 
     // `Queue` functions
+    public boolean offer(E element) {
+        return this.add(element);
+    }
+
     public E poll() {
         if (this.size == 0) {
             return null;
