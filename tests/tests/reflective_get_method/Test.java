@@ -49,14 +49,25 @@ public class Test {
     static void getMethod(Class<?> clazz, String name, Class<?>[] args) {
         try {
             Method result = clazz.getMethod(name, args);
-            System.out.println(name + " was found with argc " + result.getParameterCount());
+            System.out.println("Using getMethod, " + name + " was found with argc " + result.getParameterCount());
 
             Class[] params = result.getParameterTypes();
             for (int i = 0; i < params.length; i ++) {
                 System.out.println("    " + params[i]);
             }
         } catch(Exception e) {
-            System.out.println(e.getClass() + " while trying to find " + name);
+            System.out.println(e.getClass() + " while trying to find " + name + " using getDeclaredMethod");
+        }
+        try {
+            Method result = clazz.getDeclaredMethod(name, args);
+            System.out.println("Using getDeclaredMethod, " + name + " was found with argc " + result.getParameterCount());
+
+            Class[] params = result.getParameterTypes();
+            for (int i = 0; i < params.length; i ++) {
+                System.out.println("    " + params[i]);
+            }
+        } catch(Exception e) {
+            System.out.println(e.getClass() + " while trying to find " + name + " using getDeclaredMethod");
         }
     }
 }

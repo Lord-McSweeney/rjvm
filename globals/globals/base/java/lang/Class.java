@@ -250,6 +250,45 @@ public final class Class<T> implements AnnotatedElement, GenericDeclaration, Typ
     }
     private native Method getMethodNative(String name, Class[] parameterTypes);
 
+    public Method getDeclaredMethod(String name, Class<?>... parameterTypes) throws NoSuchMethodException {
+        if (name == null) {
+            throw new NullPointerException();
+        }
+
+        // If `null` is passed, try to find a method with no parameters
+        if (parameterTypes == null) {
+            parameterTypes = new Class<?>[0];
+        }
+
+        Method[] methods = this.getDeclaredMethods();
+        for (Method method : methods) {
+            String methodName = method.getName();
+            if (!methodName.equals(name)) {
+                continue;
+            }
+
+            Class<?>[] methodParameterTypes = method.getParameterTypes();
+            if (methodParameterTypes.length != parameterTypes.length) {
+                continue;
+            }
+
+            boolean parameterTypesMatch = true;
+            for (int i = 0; i < parameterTypes.length; i ++) {
+                if (methodParameterTypes[i] != parameterTypes[i]) {
+                    parameterTypesMatch = false;
+                    break;
+                }
+            }
+
+            if (!parameterTypesMatch) continue;
+
+            // Both the name and the signature match
+            return method;
+        }
+
+        throw new NoSuchMethodException();
+    }
+
     // Get fields
 
     private Field[] cachedDeclaredFields;

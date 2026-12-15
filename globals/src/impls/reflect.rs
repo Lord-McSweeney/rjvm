@@ -474,9 +474,12 @@ fn get_declared_methods(context: &Context, args: &[Value]) -> Result<Option<Valu
     let mut result = Vec::with_capacity(static_methods.len() + instance_methods.len());
 
     for static_method in &*static_methods {
-        // clinit method isn't included
-        if &*static_method.name() != "<clinit>" {
-            result.push(*static_method);
+        // We only use static methods declared by this class
+        if static_method.class() == class {
+            // clinit method isn't included
+            if &*static_method.name() != "<clinit>" {
+                result.push(*static_method);
+            }
         }
     }
 
