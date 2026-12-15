@@ -31,4 +31,8 @@ public final class Method extends Executable {
     }
 
     private native Object invokeNative(Object obj, Object[] args) throws IllegalAccessException, IllegalArgumentException, InvocationTargetException;
+
+    public void setAccessible(boolean accessible) {
+        // TODO implement access control
+    }
 }

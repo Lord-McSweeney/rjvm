@@ -402,6 +402,8 @@ fn invoke_native(context: &Context, args: &[Value]) -> Result<Option<Value>, Err
     let raw_args = args[2].object().unwrap();
     let raw_args = raw_args.array_data().as_object_array();
 
+    // TODO access control
+
     let length = raw_args.len();
     let mut args_array = Vec::with_capacity(length + 1);
     for i in 0..length {
