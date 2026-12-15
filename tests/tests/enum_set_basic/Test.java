@@ -16,5 +16,18 @@ public class Test {
         for (EnumClass v : none) {
             System.out.println(v);
         }
+        EnumSet<EnumClass> ofOne = EnumSet.of(EnumClass.Variant2);
+        for (EnumClass v : ofOne) {
+            System.out.println(v);
+        }
+        EnumSet<EnumClass> ofTwo = EnumSet.of(EnumClass.Variant2, EnumClass.Variant3);
+        for (EnumClass v : ofTwo) {
+            System.out.println(v);
+        }
+        try {
+            EnumSet.of(null);
+        } catch(Throwable e) {
+            System.out.println(e.getClass());
+        }
     }
 }

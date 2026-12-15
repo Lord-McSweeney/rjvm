@@ -12,9 +12,70 @@ public abstract class EnumSet<E extends Enum<E>> extends AbstractSet<E> {
 
         return result;
     }
+
+    public static <E extends Enum<E>> EnumSet<E> of(E one) {
+        ConcreteEnumSet<E> result = (ConcreteEnumSet<E>) EnumSet.noneOf(one.getDeclaringClass());
+
+        result.add(one);
+
+        return result;
+    }
+
+    public static <E extends Enum<E>> EnumSet<E> of(E one, E two) {
+        ConcreteEnumSet<E> result = (ConcreteEnumSet<E>) EnumSet.noneOf(one.getDeclaringClass());
+
+        result.add(one);
+        result.add(two);
+
+        return result;
+    }
+
+    public static <E extends Enum<E>> EnumSet<E> of(E one, E two, E three) {
+        ConcreteEnumSet<E> result = (ConcreteEnumSet<E>) EnumSet.noneOf(one.getDeclaringClass());
+
+        result.add(one);
+        result.add(two);
+        result.add(three);
+
+        return result;
+    }
+
+    public static <E extends Enum<E>> EnumSet<E> of(E one, E two, E three, E four) {
+        ConcreteEnumSet<E> result = (ConcreteEnumSet<E>) EnumSet.noneOf(one.getDeclaringClass());
+
+        result.add(one);
+        result.add(two);
+        result.add(three);
+        result.add(four);
+
+        return result;
+    }
+
+    public static <E extends Enum<E>> EnumSet<E> of(E one, E two, E three, E four, E five) {
+        ConcreteEnumSet<E> result = (ConcreteEnumSet<E>) EnumSet.noneOf(one.getDeclaringClass());
+
+        result.add(one);
+        result.add(two);
+        result.add(three);
+        result.add(four);
+        result.add(five);
+
+        return result;
+    }
+
+    public static <E extends Enum<E>> EnumSet<E> of(E firstElement, E... elements) {
+        ConcreteEnumSet<E> result = (ConcreteEnumSet<E>) EnumSet.noneOf(firstElement.getDeclaringClass());
+
+        result.add(firstElement);
+        for (E element : elements) {
+            result.add(element);
+        }
+
+        return result;
+    }
 }
 
-class ConcreteEnumSet<E extends Enum<E>> extends EnumSet<E> {
+final class ConcreteEnumSet<E extends Enum<E>> extends EnumSet<E> {
     // The array of current variants. Variants that aren't present in the set
     // are marked by a `null`.
     Object[] variants;
@@ -28,7 +89,25 @@ class ConcreteEnumSet<E extends Enum<E>> extends EnumSet<E> {
     }
 
     void addAllVariants() {
-        this.variants = this.allVariants.clone();
+        for (Object variant : this.allVariants) {
+            E enumVariant = (E) variant;
+            this.variants[enumVariant.ordinal()] = enumVariant;
+        }
+    }
+
+    public boolean add(E variant) {
+        if (variant == null) {
+            throw new NullPointerException();
+        }
+
+        // TODO: type-check variant
+
+        int ordinal = variant.ordinal();
+
+        boolean wasMissing = this.variants[ordinal] == null;
+        this.variants[ordinal] = variant;
+
+        return wasMissing;
     }
 
     public int size() {

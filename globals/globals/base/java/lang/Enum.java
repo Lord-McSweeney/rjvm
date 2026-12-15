@@ -20,6 +20,16 @@ public abstract class Enum<E extends Enum<E>> {
         return this.ordinal;
     }
 
+    public final Class<E> getDeclaringClass() {
+        Class<?> ownClass = this.getClass();
+        Class<?> superClass = ownClass.getSuperclass();
+        if (superClass == Enum.class) {
+            return (Class<E>) ownClass;
+        } else {
+            return (Class<E>) superClass;
+        }
+    }
+
     public String toString() {
         return this.name;
     }
