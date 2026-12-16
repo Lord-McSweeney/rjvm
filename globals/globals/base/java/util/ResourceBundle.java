@@ -1,5 +1,7 @@
 package java.util;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.io.InputStream;
 import java.io.IOException;
 
@@ -18,7 +20,29 @@ public abstract class ResourceBundle {
 
         // TODO: First check if there's a class with the given name
 
-        // Then we check if there's a properties file
+        // Then we check if there's a resource class
+        try {
+            Class<?> resourcesClass = loader.loadClass(name);
+
+            // TODO make this less brittle...
+            Constructor<?>[] constructors = resourcesClass.getConstructors();
+            Object instance = constructors[0].newInstance((Object[]) null);
+
+            ResourceBundle bundleInstance = (ResourceBundle) instance;
+
+            // Finally, return the instance
+            return bundleInstance;
+        } catch(ClassNotFoundException e) {
+            // Fall back to the properties file
+        } catch(IllegalAccessException e) {
+            // TODO what do we do here?
+        } catch(InstantiationException e) {
+            // TODO what do we do here?
+        } catch(InvocationTargetException e) {
+            // TODO what do we do here?
+        }
+
+        // Then we check if there's a resource properties file
         String propertiesName = name.replace('.', '/') + ".properties";
         InputStream readStream = loader.getResourceAsStream(propertiesName);
 
