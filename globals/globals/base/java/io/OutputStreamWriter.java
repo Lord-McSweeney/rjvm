@@ -21,6 +21,10 @@ public class OutputStreamWriter extends Writer {
         this.stream.write(result);
     }
 
+    public void flush() throws IOException {
+        this.stream.flush();
+    }
+
     public void close() throws IOException {
         this.stream.flush();
         this.stream.close();

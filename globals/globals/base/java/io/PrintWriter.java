@@ -24,7 +24,14 @@ public class PrintWriter extends Writer {
         this.autoFlush = autoFlush;
     }
 
+    private void checkOpen() throws IOException {
+        if (this.out == null) {
+            throw new IOException("Stream closed");
+        }
+    }
+
     public void write(char[] cbuf, int off, int len) throws IOException {
+        this.checkOpen();
         this.out.write(cbuf, off, len);
     }
 
@@ -56,6 +63,15 @@ public class PrintWriter extends Writer {
         try {
             this.write(chars);
         } catch (IOException e) {
+            // TODO report errors
+        }
+    }
+
+    public void flush() {
+        try {
+            this.checkOpen();
+            this.out.flush();
+        } catch(IOException e) {
             // TODO report errors
         }
     }

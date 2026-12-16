@@ -22,6 +22,10 @@ public class StringWriter extends Writer {
         }
     }
 
+    public void flush() {
+        // No effect
+    }
+
     public void close() {
         // No effect
     }
