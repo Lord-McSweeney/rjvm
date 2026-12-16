@@ -2,7 +2,7 @@ package java.lang;
 
 import rjvm.internal.Todo;
 
-public abstract class Enum<E extends Enum<E>> {
+public abstract class Enum<E extends Enum<E>> implements Comparable<E> {
     private String name;
     private int ordinal;
 
@@ -36,6 +36,17 @@ public abstract class Enum<E extends Enum<E>> {
 
     public final boolean equals(Object o) {
         return this == o;
+    }
+
+    public final int compareTo(E o) {
+        // necessary for typecheck apparently
+        Enum<?> other = o;
+
+        if (this.getClass() != other.getClass()) {
+            throw new ClassCastException();
+        }
+
+        return this.ordinal - other.ordinal;
     }
 
     public static <T extends Enum<T>> T valueOf(Class<T> enumType, String name) {
