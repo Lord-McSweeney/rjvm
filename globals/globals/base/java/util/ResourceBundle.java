@@ -13,6 +13,11 @@ public abstract class ResourceBundle {
         return ResourceBundle.getBundle(name, new Locale(null), ClassLoader.getSystemClassLoader(), new Control());
     }
 
+    public static final ResourceBundle getBundle(String name, Locale locale) {
+        // TODO: Choose appropriate class loader and control
+        return ResourceBundle.getBundle(name, locale, ClassLoader.getSystemClassLoader(), new Control());
+    }
+
     public static ResourceBundle getBundle(String name, Locale locale, ClassLoader loader, Control control) {
         if (loader == null || control == null) {
             throw new NullPointerException();
